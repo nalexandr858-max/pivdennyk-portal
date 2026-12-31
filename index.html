@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071c2b">
+<title>Південник — Єдина інтелектуальна система</title>
+<style>
+:root{
+  --navy:#071c2b;--panel:rgba(5,25,42,.88);--line:rgba(91,190,226,.38);
+  --blue:#168fe5;--cyan:#25d0e8;--green:#58d47b;--gold:#f6c64a;
+  --text:#f3f8fb;--muted:#b8cbd6;--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:linear-gradient(180deg,#071b2b 0%,#123c43 50%,#173b2c 100%);min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+#nature{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.sky{position:fixed;inset:0;z-index:-3;overflow:hidden;
+ background:linear-gradient(180deg,#071a31 0%,#28647a 38%,#e4a94d 75%,#183d2b 100%)}
+.sun{position:absolute;width:190px;height:190px;border-radius:50%;right:12%;top:9%;
+ background:radial-gradient(circle,#fff9c7 0 9%,#ffe28a 25%,#ffb52f 48%,rgba(255,184,51,.12) 70%,transparent 72%);
+ filter:drop-shadow(0 0 35px #ffd36c);animation:sunPulse 7s ease-in-out infinite}
+.sun:before{content:"";position:absolute;inset:-65px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,231,153,.0) 0 8deg,rgba(255,229,142,.22) 9deg 10deg,transparent 11deg 20deg);
+ animation:rays 90s linear infinite;mask:radial-gradient(circle,transparent 0 38%,#000 65%,transparent 80%)}
+@keyframes rays{to{transform:rotate(360deg)}}@keyframes sunPulse{50%{filter:drop-shadow(0 0 55px #ffe08b)}}
+.horizon{position:fixed;z-index:-1;bottom:0;left:0;width:100%;height:35%;
+ background:linear-gradient(175deg,transparent 0 15%,rgba(22,63,43,.55) 16% 32%,rgba(13,50,36,.9) 33%),
+ radial-gradient(ellipse at 20% 100%,#345f32 0 25%,transparent 55%),
+ radial-gradient(ellipse at 75% 100%,#254f32 0 30%,transparent 60%);opacity:.9}
+header{position:sticky;top:0;z-index:10;background:rgba(4,19,34,.83);backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--line)}
+.top{max-width:1450px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:250px}
+.logo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle,#ffd95b 0 35%,#f2a91c 36% 58%,#164e37 59%);border:2px solid #ffe18b;
+ box-shadow:0 0 20px #f7c44b55;font-size:29px}
+.brand h1{font-size:clamp(21px,3vw,31px);margin:0;letter-spacing:.3px}
+.brand small{display:block;color:#b9d7df;font-size:12px}
+.tagline{font-style:italic;color:#e9d99a;margin-left:auto;text-align:right}
+.status{font-size:12px;color:#c6d8df;border:1px solid var(--line);padding:9px 12px;border-radius:30px;white-space:nowrap}
+.status i{display:inline-block;width:8px;height:8px;background:#55df81;border-radius:50%;margin-right:6px}
+nav{max-width:1450px;margin:auto;padding:0 22px 12px;display:flex;gap:8px;overflow:auto}
+nav a{color:#dceaf0;text-decoration:none;padding:9px 13px;border-radius:10px;white-space:nowrap;font-size:13px}
+nav a:hover,nav a.active{background:#087ecb;color:white}
+main{max-width:1450px;margin:22px auto;padding:0 22px 40px}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+ box-shadow:0 12px 32px #00101b66;backdrop-filter:blur(12px);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;border-bottom:1px solid #ffffff16}
+.panel-head h2{font-size:16px;margin:0}
+.eyebrow{font-size:11px;color:#8fb4c3;text-transform:uppercase;letter-spacing:1.3px}
+.map{min-height:410px;position:relative;background:
+ linear-gradient(35deg,transparent 48%,#e8c36b 49% 49.5%,transparent 50%),
+ linear-gradient(120deg,transparent 48%,#6bc8d0 49% 49.5%,transparent 50%),
+ radial-gradient(ellipse at 48% 45%,#426b42 0 16%,#6b804b 17% 25%,#31583c 26% 42%,#243f35 43% 100%)}
+.map:before{content:"";position:absolute;inset:0;opacity:.35;background-image:
+ linear-gradient(24deg,transparent 48%,#d8d1a5 49% 49.5%,transparent 50%),
+ linear-gradient(90deg,transparent 48%,#d8d1a5 49% 49.5%,transparent 50%);
+ background-size:95px 75px,130px 100px}
+.boundary{position:absolute;inset:12% 13%;border:3px dashed #f8df8a;border-radius:43% 30% 38% 27%;
+ transform:rotate(-8deg);box-shadow:0 0 15px #ffe6a955}
+.map-label{position:absolute;padding:5px 9px;background:#082b43dd;border:1px solid #76cbe2;border-radius:8px;font-size:12px}
+.pin{position:absolute;width:15px;height:15px;border:3px solid white;border-radius:50%;background:#16a8ed;box-shadow:0 0 12px #36d7ff}
+.map-note{position:absolute;bottom:12px;left:12px;background:#061b2bd9;border-radius:9px;padding:8px 10px;font-size:11px;color:#c8d9df}
+.side{display:grid;gap:16px;grid-template-rows:auto 1fr}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px}
+.stat{background:#0d3047;border:1px solid #27708a66;border-radius:13px;padding:13px}
+.stat strong{display:block;font-size:22px;color:#fff}
+.stat span{font-size:12px;color:#b9d2dc}
+.stat em{font-style:normal;font-size:22px;margin-right:6px}
+.service-list{padding:8px 15px 14px}
+.service{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #ffffff12;font-size:13px}
+.service:last-child{border:0}
+.service .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.service small{margin-left:auto;color:#9cc4d1}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:16px}
+.tile{padding:17px;min-height:150px}
+.tile .ico{font-size:25px}
+.tile h3{font-size:15px;margin:7px 0}
+.tile p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 13px}
+.linkbtn{border:1px solid #278dc0;background:#0a4770;color:white;border-radius:9px;padding:8px 11px;font-size:12px}
+.linkbtn:hover{background:#087ecb}
+.waste{border-color:#5aa77b}
+.waste .ico{color:#6fe09a}
+.notice{margin-top:16px;padding:15px 18px;display:flex;gap:13px;align-items:center}
+.notice strong{color:#f4d77e}
+footer{max-width:1450px;margin:auto;padding:0 22px 25px;color:#b5cbd2;font-size:12px;display:flex;justify-content:space-between;gap:12px}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.dialog{width:min(520px,100%);padding:20px;background:#09243a;border:1px solid #4ba9c7;border-radius:18px;box-shadow:0 20px 70px #000b}
+.dialog h2{margin-top:0}
+.dialog input,.dialog textarea{width:100%;margin:7px 0 12px;padding:11px;border-radius:9px;border:1px solid #46748a;background:#061a2a;color:white}
+.dialog textarea{min-height:90px;resize:vertical}
+.close{float:right;background:transparent;color:white;border:0;font-size:24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0a3d4c;color:white;padding:12px 18px;border:1px solid #5ac7bd;border-radius:12px;display:none;z-index:40}
+.leaf{position:fixed;top:-40px;z-index:5;pointer-events:none;color:#9acb45;opacity:.8;animation:fall linear forwards;text-shadow:0 0 8px #8ebc39}
+@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0)}25%{transform:translate3d(35px,25vh,0) rotate(100deg)}50%{transform:translate3d(-20px,55vh,0) rotate(210deg)}75%{transform:translate3d(45px,80vh,0) rotate(290deg)}100%{transform:translate3d(-10px,110vh,0) rotate(390deg);opacity:0}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.tagline{display:none}.map{min-height:330px}}
+@media(max-width:520px){.top{padding:10px 13px}.brand{min-width:0}.logo{width:43px;height:43px;font-size:23px}.brand small{font-size:10px}.status{display:none}main{padding:0 12px 28px;margin-top:13px}nav{padding:0 12px 10px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:12px;min-height:165px}.tile h3{font-size:13px}.map{min-height:285px}.stats{gap:7px;padding:9px}.stat{padding:10px}.stat strong{font-size:18px}footer{padding:0 13px 20px;display:block}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sky"><div class="sun"></div></div><div class="horizon"></div>
+<canvas id="nature" aria-hidden="true"></canvas>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">☀️</div><div><h1>Південник</h1><small>Єдина інтелектуальна система</small></div></div>
+  <div class="tagline">Цифрова громада —<br>для людей</div>
+  <div class="status"><i></i>Демонстраційний режим</div>
+ </div>
+ <nav>
+  <a class="active" href="#home">⌂ Головна</a><a href="#map">▧ Карта громади</a><a href="#services">⚙ ЖКГ та послуги</a>
+  <a href="#requests" data-modal="request">✉ Звернення</a><a href="#news">▤ Новини</a><a href="#about">ⓘ Про громаду</a>
+ </nav>
+</header>
+<main id="home">
+ <section class="hero">
+  <div class="panel" id="map">
+   <div class="panel-head"><h2>📍 Інтерактивна карта громади</h2><span class="eyebrow">Макет карти</span></div>
+   <div class="map">
+    <div class="boundary"></div>
+    <span class="map-label" style="left:43%;top:43%">Південне</span>
+    <span class="map-label" style="left:17%;top:23%">Буди</span>
+    <span class="map-label" style="left:67%;top:24%">Бистре</span>
+    <span class="map-label" style="left:20%;top:68%">Бідряги</span>
+    <span class="map-label" style="left:70%;top:70%">Наукове</span>
+    <i class="pin" style="left:35%;top:34%"></i><i class="pin" style="left:62%;top:48%"></i>
+    <i class="pin" style="left:48%;top:70%"></i><i class="pin" style="left:77%;top:38%"></i>
+    <div class="map-note">Схематичне відображення. Не є офіційною GIS-картою чи схемою мереж.</div>
+   </div>
+  </div>
+  <div class="side">
+   <div class="panel">
+    <div class="panel-head"><h2>📊 Відомості про громаду</h2><span class="eyebrow">Довідково</span></div>
+    <div class="stats">
+     <div class="stat"><strong>Південне</strong><span>Адміністративний центр</span></div>
+     <div class="stat"><strong>5</strong><span>Населених пунктів</span></div>
+     <div class="stat"><strong>≈55,6 км²</strong><span>Площа за довідковими даними</span></div>
+     <div class="stat"><strong>Харківський</strong><span>Район, Харківська область</span></div>
+    </div>
+   </div>
+   <div class="panel" id="services">
+    <div class="panel-head"><h2>🏙 Комунальні напрямки</h2><span class="eyebrow">Розділи порталу</span></div>
+    <div class="service-list">
+     <div class="service"><span class="dot"></span>Водопостачання <small>Інформація</small></div>
+     <div class="service"><span class="dot"></span>Водовідведення та каналізація <small>Інформація</small></div>
+     <div class="service"><span class="dot"></span>Електропостачання <small>Інформація</small></div>
+     <div class="service"><span class="dot"></span>Вуличне освітлення <small>Інформація</small></div>
+     <div class="service"><span class="dot"></span>Дороги та благоустрій <small>Інформація</small></div>
+     <div class="service"><span class="dot"></span>Вивіз сміття <small>Графіки та маршрути</small></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="grid">
+  <article class="panel tile" id="requests"><div class="ico">💬</div><h3>Звернення мешканців</h3><p>Повідомити про проблему, додати опис і контакт для зворотного зв’язку.</p><button class="linkbtn" data-modal="request">Створити звернення →</button></article>
+  <article class="panel tile waste"><div class="ico">🚛</div><h3>Вивіз сміття</h3><p>Майбутній розділ графіків, маршрутів, контейнерних майданчиків і повідомлень.</p><button class="linkbtn" data-toast="Розділ графіків буде підключено після отримання офіційних даних.">Переглянути графік →</button></article>
+  <article class="panel tile"><div class="ico">🗺️</div><h3>GIS та інфраструктура</h3><p>Мапа об’єктів громади, мереж, доріг і комунального майна.</p><button class="linkbtn" data-toast="Для запуску потрібні перевірені геодані та офіційні схеми.">Відкрити карту →</button></article>
+  <article class="panel tile" id="news"><div class="ico">📰</div><h3>Новини громади</h3><p>Оголошення, важливі повідомлення та новини з офіційних джерел.</p><button class="linkbtn" data-toast="Стрічку новин можна підключити до офіційного джерела або Telegram.">Читати новини →</button></article>
+  <article class="panel tile"><div class="ico">📚</div><h3>База знань</h3><p>Документи, контакти, відповіді на поширені запитання та корисні посилання.</p><button class="linkbtn" data-toast="База знань потребує наповнення перевіреними документами.">Переглянути →</button></article>
+  <article class="panel tile"><div class="ico">🤖</div><h3>ШІ-помічник</h3><p>Інтелектуальний помічник для пошуку інформації та навігації порталом.</p><button class="linkbtn" data-toast="Підключення ШІ-помічника виконується через ваш workflow n8n.">Запитати помічника →</button></article>
+  <article class="panel tile"><div class="ico">📈</div><h3>Аналітика громади</h3><p>Відкриті показники, звіти та динаміка виконання робіт — після перевірки даних.</p><button class="linkbtn" data-toast="Тут відображатимуться лише підтверджені показники.">До аналітики →</button></article>
+  <article class="panel tile" id="about"><div class="ico">🌳</div><h3>Про громаду</h3><p>Населені пункти, історія, установи, підприємства та життя громади.</p><button class="linkbtn" data-toast="Інформаційний розділ можна наповнювати поступово.">Дізнатися більше →</button></article>
+ </section>
+ <div class="panel notice"><span style="font-size:26px">🌱</span><div><strong>Південник — цифровий простір громади.</strong><br><span style="font-size:12px;color:var(--muted)">Ця версія є демонстраційним макетом. Вона не підключена до реєстрів, GIS-мереж, комунальних служб або систем реєстрації звернень.</span></div></div>
+</main>
+<footer><span>© Південник — Єдина інтелектуальна система</span><span>Концепція вебпорталу • Дані потребують офіційного підтвердження</span></footer>
+<div class="modal" id="requestModal">
+ <div class="dialog">
+  <button class="close" id="closeModal" aria-label="Закрити">×</button>
+  <div class="eyebrow">Демонстраційна форма</div><h2>Звернення мешканця</h2>
+  <p style="color:#b8cbd6;font-size:13px">Форма показує майбутній вигляд сервісу. Надсилання до міської ради ще не налаштоване.</p>
+  <form id="demoForm"><label>Тема звернення<input required placeholder="Наприклад, вивіз сміття"></label>
+   <label>Населений пункт<input required placeholder="Південне, Буди..."></label>
+   <label>Опис<textarea required placeholder="Опишіть питання"></textarea></label>
+   <button class="linkbtn" type="submit">Перевірити форму</button>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// Легкі декоративні листочки. Анімацію можна вимкнути в налаштуваннях доступності пристрою.
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=document.getElementById('nature'),ctx=canvas.getContext('2d');
+let w=0,h=0,leaves=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px'}
+addEventListener('resize',resize);resize();
+function seed(){leaves=Array.from({length:reduced?0:22},()=>({x:Math.random()*w,y:Math.random()*h,s:5+Math.random()*8,v:.35+Math.random()*.8,a:Math.random()*6.28,spin:(Math.random()-.5)*.025}))}
+seed();
+function draw(){ctx.clearRect(0,0,w,h);for(const l of leaves){l.y+=l.v*devicePixelRatio;l.x+=(Math.sin(l.y/95+l.a)*.55)*devicePixelRatio;l.a+=l.spin;ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.a);ctx.fillStyle='rgba(170,205,79,.62)';ctx.beginPath();ctx.ellipse(0,0,l.s*devicePixelRatio,l.s*.48*devicePixelRatio,0,0,Math.PI*2);ctx.fill();ctx.restore();if(l.y>h+20){l.y=-20;l.x=Math.random()*w}}if(!reduced)requestAnimationFrame(draw)}
+draw();
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3300)}
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+const modal=document.getElementById('requestModal');
+document.querySelectorAll('[data-modal="request"]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();modal.classList.add('open')}));
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault();modal.classList.remove('open');e.target.reset();toast('Демонстраційну форму перевірено. Реальне надсилання ще не підключено.')});
+</script>
+</body>
+</html>
